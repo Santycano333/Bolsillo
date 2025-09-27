@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <div class="padre">
+    <div class="login-container">
+  <h2>INICIAR SESIÓN
+  </h2>
+
+  <div *ngIf="inactivityMessage" class="inactivity-alert">
+    Tu sesión se cerró automáticamente por inactividad de más de 3 minutos.
+  </div>
+
+  <form (ngSubmit)="onSubmit()" [formGroup]="loginForm" novalidate>
+    <div class="form-group">
+      <label for="email">Correo electrónico:</label>
+      <input id="email" type="email" formControlName="email" />
+    </div>
+
+    <div class="form-group">
+      <label for="password">Contraseña:</label>
+      <div class="password-container">
+        <input
+          id="password"
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+        />
+        <button type="button" class="eye-btn" (click)="togglePassword()">
+          {{ showPassword ? '🙈' : '👁️' }}
+        </button>
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="loginForm.invalid" class="submit-btn">
+      Iniciar Sesión
+    </button>
+  </form>
+</div>
+
+  </div>
+</body>
+</html>

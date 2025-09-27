@@ -1,0 +1,35 @@
+<div class="dashboard">
+  <h2>Bienvenidos</h2>
+  <button (click)="logout()">Cerrar sesión</button>
+
+  <nav class="tabs">
+    <button (click)="setTab('ingresos')" [class.active]="activeTab==='ingresos'">Ingresos</button>
+    <button (click)="setTab('costos')" [class.active]="activeTab==='costos'">Costos</button>
+    <button (click)="setTab('saldos')" [class.active]="activeTab==='saldos'">Saldos</button>
+  </nav>
+
+  <div class="tab-content">
+    <div *ngIf="activeTab==='ingresos'">
+      <h3>Ingresos</h3>
+      <p>Pesos Colombianos: 6900000</p>
+    </div>
+
+    <div *ngIf="activeTab==='costos'">
+      <h3>Costos</h3>
+      <p>Pesos Colombianos: 3000000</p>
+    </div>
+
+    <div *ngIf="activeTab==='saldos'">
+      <h3>Saldos</h3>
+      <p>Pesos Colombianos: 3900000</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" *ngIf="showInactivityMessage">
+  <div class="modal">
+    <h3>Sesión cerrada</h3>
+    <p>Tu sesión fue cerrada por inactividad de más de 3 minutos.</p>
+    <button (click)="closeMessage()">Entendido</button>
+  </div>
+</div>
